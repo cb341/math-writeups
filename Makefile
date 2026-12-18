@@ -1,6 +1,5 @@
 WRITEUPS := $(patsubst %/date.txt,%,$(wildcard */date.txt))
-PAPERS := $(foreach writeup,$(WRITEUPS),$(wildcard $(writeup)/*.typ))
-PDFS := $(patsubst %.typ,dist/%.pdf,$(PAPERS))
+PDFS := $(addprefix dist/,$(addsuffix .pdf,$(WRITEUPS)))
 
 .PHONY: all build check clean FORCE
 .DELETE_ON_ERROR:
@@ -11,9 +10,9 @@ build: $(PDFS)
 	python3 scripts/manifest.py
 	cp favicon.svg dist/favicon.svg
 
-dist/%.pdf: %.typ FORCE
+dist/%.pdf: FORCE
 	mkdir -p "$(@D)"
-	typst compile --root . "$<" "$@"
+	typst compile --root . "$*"/*.typ "$@"
 
 check:
 	@set -e; for writeup in $(WRITEUPS); do \

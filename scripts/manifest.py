@@ -26,7 +26,7 @@ for date_file in sorted(ROOT.glob("*/date.txt")):
         raise SystemExit(f"{folder.name}: expected one top-level .typ document")
 
     published = date.fromisoformat(date_file.read_text().strip())
-    pdf = papers[0].relative_to(ROOT).with_suffix(".pdf")
+    pdf = Path(f"{slug}.pdf")
     info = subprocess.check_output(
         ["pdfinfo", "-enc", "UTF-8", str(DIST / pdf)],
         encoding="utf-8",
@@ -74,7 +74,7 @@ table_rows = "\n".join(rows) or '          <tr><td colspan="4">No writeups yet.<
     encoding="utf-8",
 )
 
-site_url = os.environ.get("WRITEUPS_SITE_URL", "https://cb341.github.io/math-writeups/").rstrip("/") + "/"
+site_url = os.environ.get("WRITEUPS_SITE_URL", "https://cb341.dev/math-writeups/").rstrip("/") + "/"
 atom = "http://www.w3.org/2005/Atom"
 ET.register_namespace("atom", atom)
 
