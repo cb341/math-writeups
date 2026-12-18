@@ -17,7 +17,7 @@ make
 ## Development
 
 ```sh
-make         # build PDFs, the HTML index, and the JSON manifest
+make         # build PDFs, the HTML index, JSON manifest, and RSS feed
 make check   # check Lean proofs and build Lake projects
 make clean   # delete the generated dist/ directory
 ```
@@ -30,4 +30,4 @@ Each writeup lives in a top-level folder with a `date.txt` (YYYY-MM-DD) and one 
 
 The repository's **Settings > Pages** must use GitHub Actions as the build source.
 
-The generated `dist/index.json` lists published writeups, newest first. PDF paths are relative to the published site, and source paths are relative to the repository.
+The generated `dist/index.json` lists published writeups, newest first. PDF paths are relative to the published site, and source paths are relative to the repository. The RSS feed is published at `rss.xml` and linked from the index. Set `WRITEUPS_SITE_URL` if publishing at a different base URL.

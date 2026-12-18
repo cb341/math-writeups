@@ -1,13 +1,15 @@
-"""Generate the public index and manifest from compiled PDFs and publication dates."""
+"""Generate the public index, manifest, and RSS feed from compiled PDFs."""
 
 import json
 import os
 import re
 import subprocess
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
@@ -71,6 +73,38 @@ table_rows = "\n".join(rows) or '          <tr><td colspan="4">No writeups yet.<
     template.replace("<!-- writeups -->", table_rows),
     encoding="utf-8",
 )
+
+site_url = os.environ.get("WRITEUPS_SITE_URL", "https://cb341.github.io/math-writeups/").rstrip("/") + "/"
+atom = "http://www.w3.org/2005/Atom"
+ET.register_namespace("atom", atom)
+
+rss = ET.Element("rss", version="2.0")
+channel = ET.SubElement(rss, "channel")
+ET.SubElement(channel, "title").text = "Math writeups"
+ET.SubElement(channel, "link").text = site_url
+ET.SubElement(channel, "description").text = "Mathematical notes, proofs, and explorations."
+ET.SubElement(channel, "language").text = "en"
+ET.SubElement(
+    channel, f"{{{atom}}}link",
+    href=site_url + "rss.xml", rel="self", type="application/rss+xml",
+)
+
+for entry in entries:
+    pdf_url = site_url + quote(entry["pdf"], safe="/")
+    source_url = source_base + quote(entry["source_path"], safe="/")
+    published = datetime.fromisoformat(entry["date"]).replace(tzinfo=timezone.utc)
+    item = ET.SubElement(channel, "item")
+    ET.SubElement(item, "title").text = entry["title"]
+    ET.SubElement(item, "link").text = pdf_url
+    ET.SubElement(item, "guid").text = pdf_url
+    ET.SubElement(item, "pubDate").text = format_datetime(published, usegmt=True)
+    ET.SubElement(item, "description").text = (
+        f'<p><a href="{escape(pdf_url)}">PDF</a> | '
+        f'<a href="{escape(source_url)}">Source files</a></p>'
+    )
+
+ET.indent(rss)
+ET.ElementTree(rss).write(DIST / "rss.xml", encoding="utf-8", xml_declaration=True)
 
 # Remove PDFs belonging to deleted or renamed source documents.
 expected = {DIST / entry["pdf"] for entry in entries}
