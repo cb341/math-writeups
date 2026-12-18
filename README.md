@@ -7,7 +7,7 @@ Mathematical explorations and proofs with Lean and Typst.
 Requires Typst, Lean/Lake (via Elan), Python 3, and Poppler (`pdfinfo`).
 
 ```sh
-make         # compile PDFs and generate dist/index.json
+make         # compile PDFs, index page, and index.json
 make check   # check Lean proofs / build Lake projects
 make clean   # remove generated output
 ```
@@ -34,6 +34,7 @@ GitHub Actions checks the proofs, runs `make`, and publishes `dist/`
 to GitHub Pages on the default branch. Enable GitHub Actions under the
 repository's Pages settings.
 
+The published index lists all writeups with PDF and GitHub source links.
 The website reads `index.json` and resolves each entry's `pdf` relative
 to the manifest URL and `source_path` relative to the repository's
 default-branch tree URL. The manifest is generated automatically, newest first.

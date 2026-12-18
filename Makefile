@@ -9,6 +9,7 @@ all: build
 
 build: $(PDFS)
 	python3 scripts/manifest.py
+	cp favicon.svg dist/favicon.svg
 
 dist/%.pdf: %.typ FORCE
 	mkdir -p "$(@D)"
