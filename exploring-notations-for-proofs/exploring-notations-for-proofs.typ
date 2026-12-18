@@ -1,4 +1,5 @@
-#set document(title: "Exploring notations for proofs", author: ("Dani Bengl", "Codex GPT-6.1 Sol"))
+#let abstract = "An elementary distributivity law in set theory provides a common example for several proof presentations. These exploratory notes examine how different notations express the same argument, with particular attention to assumptions, case distinctions, and inference steps."
+#set document(title: "Exploring notations for proofs", author: ("Dani Bengl", "Codex GPT-6.1 Sol"), description: abstract)
 #set page(paper: "a4", margin: (x: 14mm, y: 13mm), numbering: "1")
 #set text(font: "New Computer Modern", size: 11pt)
 #set par(leading: 0.5em)
@@ -51,7 +52,7 @@
 #v(7pt)
 #align(center)[#text(size: 12pt, weight: "bold")[Abstract]]
 #v(5pt)
-An elementary distributivity law in set theory provides a common example for several proof presentations. These exploratory notes examine how different notations express the same argument, with particular attention to assumptions, case distinctions, and inference steps.
+#abstract
 #v(4pt)
 Inspired by Philip Ording’s #emph[99 Variations on a Proof]#super(link(<inspiration-reference>)[\[4\]]).
 #v(5pt)

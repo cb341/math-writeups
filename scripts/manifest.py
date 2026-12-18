@@ -13,6 +13,10 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
+PDF_METADATA = {
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+}
 
 entries = []
 for date_file in sorted(ROOT.glob("*/date.txt")):
@@ -27,23 +31,27 @@ for date_file in sorted(ROOT.glob("*/date.txt")):
 
     published = date.fromisoformat(date_file.read_text().strip())
     pdf = Path(f"{slug}.pdf")
-    info = subprocess.check_output(
-        ["pdfinfo", "-enc", "UTF-8", str(DIST / pdf)],
+    metadata = ET.fromstring(subprocess.check_output(
+        ["pdfinfo", "-meta", str(DIST / pdf)],
         encoding="utf-8",
-        env={**os.environ, "LC_ALL": "C"},
-    )
-    title = re.search(r"^Title:[ \t]*(.+)$", info, re.MULTILINE)
-    if not title or not title[1].strip():
+    ))
+    title = metadata.findtext(".//dc:title/rdf:Alt/rdf:li", namespaces=PDF_METADATA)
+    if not title or not title.strip():
         raise SystemExit(f"{papers[0].name}: missing document title")
 
-    entries.append({
-        "title": title[1].strip(),
+    entry = {
+        "title": title.strip(),
         "date": published.isoformat(),
         "draft": (folder / "draft").is_file(),
         "slug": slug,
         "pdf": pdf.as_posix(),
         "source_path": slug,
-    })
+    }
+    abstract = metadata.findtext(".//dc:description/rdf:Alt/rdf:li", namespaces=PDF_METADATA)
+    if abstract and abstract.strip():
+        entry["abstract"] = abstract.strip()
+
+    entries.append(entry)
 
 entries.sort(key=lambda entry: (entry["date"], entry["slug"]), reverse=True)
 DIST.mkdir(exist_ok=True)
