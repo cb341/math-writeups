@@ -4,7 +4,7 @@
 #set par(leading: 0.5em)
 #show link: set text(fill: rgb("235a9b"))
 #show link: underline
-#set page(footer: context align(center, link(<cover-page>, counter(page).display("1"))))
+#set page(footer: context align(center, counter(page).display("1 / 1", both: true)))
 #show heading: it => block(above: 0pt, below: 0pt, it.body)
 #let nav-heading(title, size: 14pt, level: 1) = heading(
   level: level, outlined: true, bookmarked: true,
@@ -427,7 +427,7 @@ This presentation#footnote[Inspired by #link("https://www.wolfram.com/mathematic
 #state($ [ ] $, [(R1, Identity)])
 ]
 #align(right)[$□$]
-#state($ [ ⊢ A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) ] $, [(R2, Set equality)])
+#state($ [ ] $, [(R2, Set equality)])
 #align(right)[$■$]
 
 #pagebreak()
@@ -595,74 +595,87 @@ What each presentation makes explicit, and what the reader supplies. These are w
 #pagebreak()
 #set text(size: 11pt)
 #set par(leading: 0.5em)
+#metadata("Observations comparison") <comparison-page>
+#nav-heading([Observations: comparison], size: 17pt)
+#v(10pt)
+A compact comparison of the printed presentations in these notes.
+#v(8pt)
+#let yes = text(font: "DejaVu Sans Mono", [✓])
+#let partly = text(font: "DejaVu Sans Mono", [◐])
+#let no = text(font: "DejaVu Sans Mono", [✗])
+#yes explicit #h(8pt) #partly partial or implicit #h(8pt) #no absent
+#v(14pt)
+#table(
+  columns: (47mm, 27mm, 27mm, 27mm, 27mm, 1fr),
+  inset: (x: 4pt, y: 8pt),
+  align: (left + horizon, center + horizon, center + horizon, center + horizon, center + horizon, center + horizon),
+  stroke: (x: none, y: 0.35pt + rgb("bbbbbb")),
+  table.header([*Presentation*], [*Context*], [*Goals*], [*Scope*], [*Cases*], [*Checked*]),
+  [#link(<sketch-page>)[Proof sketch]], partly, yes, partly, yes, no,
+  [#link(<prose-page>)[Compact prose]], partly, partly, partly, yes, no,
+  [#link(<prose-page>)[Supercompact prose]], partly, partly, partly, partly, no,
+  [#link(<venn-page>)[Venn diagram]], no, partly, no, partly, no,
+  [#link(<hybrid-page>)[Venn / formula hybrid]], partly, partly, partly, yes, no,
+  [#link(<term-page>)[Equivalence chain]], no, partly, no, no, no,
+  [#link(<sequent-page>)[Sequent proof states]], yes, yes, yes, yes, no,
+  [#link(<gentzen-formula-page>)[Gentzen tree]], partly, partly, yes, yes, no,
+  [#link(<fitch-page>)[Fitch style]], partly, partly, yes, yes, no,
+  [#link(<tactic-page>)[Tactic pseudocode]], partly, partly, partly, yes, no,
+  [#link(<lean-page>)[Lean listing]], partly, partly, yes, yes, yes,
+)
+#v(12pt)
+Comparison of the printed examples; Lean’s interactive view also shows context and goals.
+
+#pagebreak()
+#set text(size: 11pt)
+#set par(leading: 0.5em)
 
 #set text(size: 11pt)
 #metadata("Literature") <literature-page>
 #nav-heading([Literature], size: 17pt)
 #v(12pt)
-#let reference(number, body) = block(above: 10pt, below: 10pt)[
+#set text(size: 10.5pt)
+#set par(leading: 0.35em, spacing: 2pt)
+#let reference(number, body) = block(above: 14pt, below: 0pt, breakable: false)[
   #metadata("Reference " + str(number)) #label("lit-" + str(number))
   #grid(columns: (8mm, 1fr), column-gutter: 4pt, [\[#number\]], body)
 ]
-Page references use the printed numbering. Links open the corresponding PDF page.
-#v(6pt)
+#let reading(target, locator, note) = block(above: 4pt, below: 1pt)[#link(target, locator): #note]
+Page references use printed numbering; links open the corresponding PDF page.
+
 #reference(1, [Yurii Khomskii. #emph[Gödel’s Incompleteness Theorem].
-  #v(4pt)
-  #link("https://www.math.uni-hamburg.de/home/khomskii/recursion/Goedel.pdf#page=1")[Definition 4, pp. 1–2] introduces formula and proof codes and the sets of axioms, theorems, refutable sentences, and proofs.
-  #v(3pt)
-  #link("https://www.math.uni-hamburg.de/home/khomskii/recursion/Goedel.pdf#page=2")[Theorems 5–6, p. 2] connect proof checking with the sets of theorems and refutable sentences.
-  #v(3pt)
-  #link("https://www.math.uni-hamburg.de/home/khomskii/recursion/Goedel.pdf#page=3")[Theorem 9 and its three proofs, pp. 3–5] provide an example of presenting one result through several arguments.
+  #reading("https://www.math.uni-hamburg.de/home/khomskii/recursion/Goedel.pdf#page=1", [Def. 4, pp. 1–2], [formula and proof codes; axioms, theorems and refutable sentences.])
+  #reading("https://www.math.uni-hamburg.de/home/khomskii/recursion/Goedel.pdf#page=2", [Thms. 5–6, p. 2], [proof checking and the sets of theorems and refutations.])
+  #reading("https://www.math.uni-hamburg.de/home/khomskii/recursion/Goedel.pdf#page=3", [Thm. 9, pp. 3–5], [three proofs of one theorem.])
 ])
 #reference(2, [#emph[Sequenzenkalkül]. Logik, WS 2023/24. Humboldt-Universität zu Berlin.
-  #v(4pt)
-  #link("https://www2.informatik.hu-berlin.de/~wwwlif/lehre/WS23-24/Logik/downloads/sequenzenkalkuel.pdf#page=1")[Rule sheet, p. 1]. Premise and weakening rules (V, E), conjunction and disjunction rules, and universal introduction supply the context notation, case splits, and fresh-variable conditions used here.
+  #reading("https://www2.informatik.hu-berlin.de/~wwwlif/lehre/WS23-24/Logik/downloads/sequenzenkalkuel.pdf#page=1", [Rule sheet, p. 1], [contexts, weakening, conjunction, disjunction and fresh variables.])
 ])
 #reference(3, [Lorenz Halbeisen. #emph[Grundstrukturen]. ETH Zürich, 2022.
-  #v(4pt)
-  #link("https://metaphor.ethz.ch/x/2025/fs/401-1032-00L/Halbeisen_Grundstrukturen_2022.pdf#page=7")[Ch. 0, pp. 3–6, “Logische Äquivalenz” and “Formale Beweise”] develops equivalence and formal derivations.
-  #v(3pt)
-  #link("https://metaphor.ethz.ch/x/2025/fs/401-1032-00L/Halbeisen_Grundstrukturen_2022.pdf#page=13")[Ch. 1, p. 9, “Semi-Formale Beweise”] motivates leaving routine logical steps implicit.
-  #v(3pt)
-  #link("https://metaphor.ethz.ch/x/2025/fs/401-1032-00L/Halbeisen_Grundstrukturen_2022.pdf#page=18")[Ch. 2, p. 14, “Bemerkungen zu Mathematischen Beweisen”] discusses ordinary mathematical arguments.
-  #v(3pt)
-  #link("https://metaphor.ethz.ch/x/2025/fs/401-1032-00L/Halbeisen_Grundstrukturen_2022.pdf#page=19")[Ch. 3, p. 15] gives extensionality and the definition of subset inclusion.
+  #reading("https://metaphor.ethz.ch/x/2025/fs/401-1032-00L/Halbeisen_Grundstrukturen_2022.pdf#page=7", [Ch. 0, pp. 3–6], [logical equivalence and formal proofs.])
+  #reading("https://metaphor.ethz.ch/x/2025/fs/401-1032-00L/Halbeisen_Grundstrukturen_2022.pdf#page=13", [Ch. 1, p. 9], [semiformal proofs and implicit routine steps.])
+  #reading("https://metaphor.ethz.ch/x/2025/fs/401-1032-00L/Halbeisen_Grundstrukturen_2022.pdf#page=18", [Ch. 2, p. 14], [ordinary mathematical arguments.])
+  #reading("https://metaphor.ethz.ch/x/2025/fs/401-1032-00L/Halbeisen_Grundstrukturen_2022.pdf#page=19", [Ch. 3, p. 15], [extensionality and subset inclusion.])
 ])
-#pagebreak()
-#nav-heading([Literature (continued)], size: 17pt)
-#v(10pt)
-#reference(4, [P. D. Magnus, Tim Button, Robert Trueman, and Richard Zach.
-  #emph[forall x: Calgary]. Fall 2025, revision bb86fe9 (2026-10-22).
-  #v(4pt)
-  #link("https://forallx.openlogicproject.org/forallxyyc.pdf#page=126")[§17.3, pp. 116–119] gives conjunction rules.
-  #v(3pt)
-  #link("https://forallx.openlogicproject.org/forallxyyc.pdf#page=134")[§17.5, pp. 124–129] explains subproof scope and assumption discharge.
-  #v(3pt)
-  #link("https://forallx.openlogicproject.org/forallxyyc.pdf#page=142")[§17.7, pp. 132–134] gives disjunction introduction and elimination by cases.
-  #v(3pt)
-  #link("https://forallx.openlogicproject.org/forallxyyc.pdf#page=158")[§18.3, pp. 148–151] constructs a Fitch proof of
-  $ (A ∧ B) ∨ (A ∧ C) ⊢ A ∧ (B ∨ C). $
-  This is the propositional form of the reverse inclusion in these notes.
+#reference(4, [P. D. Magnus, Tim Button, Robert Trueman and Richard Zach. #emph[forall x: Calgary]. Fall 2025, revision bb86fe9 (2026-10-22).
+  #reading("https://forallx.openlogicproject.org/forallxyyc.pdf#page=126", [§17.3, pp. 116–119], [conjunction rules.])
+  #reading("https://forallx.openlogicproject.org/forallxyyc.pdf#page=134", [§17.5, pp. 124–129], [subproof scope and assumption discharge.])
+  #reading("https://forallx.openlogicproject.org/forallxyyc.pdf#page=142", [§17.7, pp. 132–134], [disjunction and case analysis.])
+  #reading("https://forallx.openlogicproject.org/forallxyyc.pdf#page=158", [§18.3, pp. 148–151], [Fitch proof of the propositional form of our $(⊇)$.])
 ])
-
 #metadata("99 Variations on a Proof") <inspiration-reference>
-#reference(5, [Philip Ording. #emph[99 Variations on a Proof]. Princeton University Press, 2019.
-  #v(4pt)
-  Inspiration for exploring several presentations of one elementary result.
-  #linebreak()#link("https://press.princeton.edu/books/paperback/9780691218977/99-variations-on-a-proof")[Publisher’s description]
+#reference(5, [Philip Ording. #link("https://press.princeton.edu/books/paperback/9780691218977/99-variations-on-a-proof")[#emph[99 Variations on a Proof]]. Princeton University Press, 2019.
+  #block(above: 4pt, below: 1pt)[Inspiration: several presentations of one elementary result.]
 ])
 #metadata("Standard Lean sets") <standard-set-reference>
 #reference(6, [#emph[Mathlib reference documentation].
-  #v(4pt)
-  #link("https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Defs.html")[Mathlib.Data.Set.Defs] defines standard `Set`, its predicate constructor, and membership.
-  #link("https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Operations.html")[Mathlib.Data.Set.Operations] supplies union and intersection.
+  #reading("https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Defs.html", [Mathlib.Data.Set.Defs], [standard sets, predicates and membership.])
+  #reading("https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Operations.html", [Mathlib.Data.Set.Operations], [union and intersection.])
 ])
-
 #reference(7, [Open Logic Project. #emph[Natural Deduction], revision 17052d6 (2026-11-30).
-  #v(4pt)
-  #link("https://builds.openlogicproject.org/content/first-order-logic/natural-deduction/natural-deduction.pdf#page=1")[§§1–4, pp. 1–5]: Gentzen/Prawitz derivation trees, assumption labels, discharge and fresh-variable conditions.
+  #reading("https://builds.openlogicproject.org/content/first-order-logic/natural-deduction/natural-deduction.pdf#page=1", [§§1–4, pp. 1–5], [Gentzen/Prawitz trees, assumption labels, discharge and fresh variables.])
 ])
-#reference(8, [Daniel J. Velleman. #emph[How to Prove It: A Structured Approach], 3rd ed. Cambridge University Press, 2019.
-  #v(4pt)
-  #link("https://www.cambridge.org/highereducation/books/how-to-prove-it/6D2965D625C6836CD4A785A2C843B3DA")[Publisher]. Ch. 3, especially §3.1 (pp. 89–99), §3.3 (pp. 113–129) and §3.5 (pp. 142–152): proof strategies, quantifiers and case analysis. See also Velleman’s #link("https://djvelleman.github.io/HTPIwL/How-To-Prove-It-With-Lean.pdf#page=25")[How To Prove It With Lean, §§3.1–3.2], for the givens/goals formulation.
+#reference(8, [Daniel J. Velleman. #link("https://www.cambridge.org/highereducation/books/how-to-prove-it/6D2965D625C6836CD4A785A2C843B3DA")[#emph[How to Prove It: A Structured Approach]], 3rd ed. Cambridge University Press, 2019.
+  #reading("https://assets.cambridge.org/97811084/39534/toc/9781108439534_toc.pdf#page=1", [§3.1, pp. 89–99; §3.3, pp. 113–129; §3.5, pp. 142–152], [proof strategies, quantifiers and cases (link to contents).])
+  #reading("https://djvelleman.github.io/HTPIwL/How-To-Prove-It-With-Lean.pdf#page=25", [How To Prove It With Lean, §§3.1–3.2], [givens and goals.])
 ])
