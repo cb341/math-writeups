@@ -1,40 +1,33 @@
 # Math writeups
 
-Mathematical explorations and proofs with Lean and Typst.
+A small, hopefully growing collection of my maths notes, proofs, and explorations as I delve further into mathematics.
+
+[Browse the writeups](https://cb341.github.io/math-writeups/).
+
+## Setup
+
+Requires Make, Python 3, Typst 0.15.0, Poppler (`pdfinfo`), and Lean/Lake via Elan. The Lean version is pinned in `lean-toolchain`.
+
+```sh
+git clone https://github.com/cb341/math-writeups.git
+cd math-writeups
+make
+```
 
 ## Development
 
-Requires Typst, Lean/Lake (via Elan), Python 3, and Poppler (`pdfinfo`).
-
 ```sh
-make         # compile PDFs, index page, and index.json
-make check   # check Lean proofs / build Lake projects
-make clean   # remove generated output
+make         # build PDFs, the HTML index, and the JSON manifest
+make check   # check Lean proofs and build Lake projects
+make clean   # delete the generated dist/ directory
 ```
 
-## Add a writeup
+Each writeup lives in a top-level folder with a `date.txt` (YYYY-MM-DD) and one Typst paper. The paper's document metadata supplies its title. Include standalone Lean files or a Lake project where applicable.
 
-Create a folder named after the writeup.
+## Deployment
 
-```text
-exploring-notations-for-proofs/
-  date.txt
-  sequent-set-distributivity.typ
-  SetDistributivity.lean
-```
+[GitHub Actions](.github/workflows/pages.yml) runs `make check` and `make` on pushes and pull requests. Successful builds on the default branch publish `dist/` to GitHub Pages.
 
-Put the publication date (YYYY-MM-DD) in `date.txt` and the title in
-Typst's `#set document(title: "...")`. Each folder has one top-level
-Typst paper. Lean files are optional. A folder can also contain its own
-Lake project.
+The repository's **Settings > Pages** must use GitHub Actions as the build source.
 
-## Publishing
-
-GitHub Actions checks the proofs, runs `make`, and publishes `dist/`
-to GitHub Pages on the default branch. Enable GitHub Actions under the
-repository's Pages settings.
-
-The published index lists all writeups with PDF and GitHub source links.
-The website reads `index.json` and resolves each entry's `pdf` relative
-to the manifest URL and `source_path` relative to the repository's
-default-branch tree URL. The manifest is generated automatically, newest first.
+The generated `dist/index.json` lists published writeups, newest first. PDF paths are relative to the published site, and source paths are relative to the repository.
