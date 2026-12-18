@@ -2,8 +2,7 @@
 #set page(paper: "a4", margin: (x: 14mm, y: 13mm), numbering: "1")
 #set text(font: "New Computer Modern", size: 11pt)
 #set par(leading: 0.5em)
-#show link: set text(fill: rgb("235a9b"))
-#show link: underline
+#show link: set text(fill: black)
 #set page(footer: context align(center, counter(page).display("1 / 1", both: true)))
 #show heading: it => block(above: 0pt, below: 0pt, it.body)
 #let nav-heading(title, size: 14pt, level: 1) = heading(
@@ -47,7 +46,7 @@
   #set align(left)
   #grid(columns: (23mm, 1fr), row-gutter: 5pt,
     [Author], [Dani Bengl],
-    [Coauthor], [Codex GPT-6.1 Sol],
+    [Coauthor], [Codex#footnote[Codex (GPT-6.1 Sol) assisted with drafting and revising the text, formatting the proof presentations and their comparison, creating the diagrams, and typesetting the document in Typst. It also supplied the Lean definitions of sets, intersection and union, together with the infix notation. Dani Bengl developed and compared the proof presentations with assistance from Codex, wrote the Lean proof, checked the proofs, and made the final editorial decisions.]],
   )
 ])
 #v(18pt)
@@ -436,15 +435,12 @@ This presentation#footnote[Inspired by #link("https://www.wolfram.com/mathematic
 
 #set text(size: 11pt)
 #metadata("Gentzen proof tree") <gentzen-formula-page>
-#proof-title([Gentzen proof tree])
+#proof-title([Gentzen proof trees])
+Both inclusions are expanded below. The element $x$ is arbitrary and fresh for $A,B,C$.
+#definition("D14", [Superscripts label assumptions discharged below. Repeated leaves with the same label use the same assumption.])
+#definition("D15", [Derived set rules: $∩E_1$, $∩E_2$ use D7 and R13; $∩I$ uses D7 and R5; $∪I_1$, $∪I_2$ use D8 and R7a, R7b; $∪E$ uses D8 and R6; $⊆I$ uses R3; $⊇I$ uses R3 and D6; $=I$ uses R2.])
+#v(6pt)
 #case-label[$(⊆)$]
-$ ⊢ A ∩ (B ∪ C) ⊆ (A ∩ B) ∪ (A ∩ C) $
-#v(6pt)
-The complete forward-inclusion tree below includes both cases. The #link(<sequent-page>)[sequent] and #link(<fitch-page>)[Fitch] pages prove the reverse inclusion. Here $x$ is arbitrary and fresh for $A,B,C$.
-#v(6pt)
-#definition("D14", [In the Gentzen tree, superscripts identify assumptions discharged below. Repeated leaves with the same superscript use the same assumption.])
-#definition("D15", [Derived set rules: $∩E_1$, $∩E_2$ use D7 and R13; $∩I$ uses D7 and R5; $∪I_1$, $∪I_2$ use D8 and R7a, R7b; $∪E$ uses D8 and R6. $⊆I$ abbreviates R3.])
-#v(14pt)
 #block[
 #set text(size: 10pt)
 #let h = $[x ∈ A ∩ (B ∪ C)]^1$
@@ -452,19 +448,46 @@ The complete forward-inclusion tree below includes both cases. The #link(<sequen
 #let hbc = g-node((h,), $x ∈ B ∪ C$, [$∩E_2$])
 #let ab = g-node((ha, $[x ∈ B]^2$), $x ∈ A ∩ B$, [$∩I$])
 #let ac = g-node((ha, $[x ∈ C]^3$), $x ∈ A ∩ C$, [$∩I$])
-#let left = g-node((ab,), $x ∈ (A ∩ B) ∪ (A ∩ C)$, [$∪I_1$])
-#let right = g-node((ac,), $x ∈ (A ∩ B) ∪ (A ∩ C)$, [$∪I_2$])
-#let cases = g-node((hbc, left, right), $x ∈ (A ∩ B) ∪ (A ∩ C)$, [$∪E$#super[2,3]])
+#let lcase = g-node((ab,), $x ∈ (A ∩ B) ∪ (A ∩ C)$, [$∪I_1$])
+#let rcase = g-node((ac,), $x ∈ (A ∩ B) ∪ (A ∩ C)$, [$∪I_2$])
+#let cases = g-node((hbc, lcase, rcase), $x ∈ (A ∩ B) ∪ (A ∩ C)$, [$∪E$#super[2,3]])
 #align(center, g-node((cases,), $A ∩ (B ∪ C) ⊆ (A ∩ B) ∪ (A ∩ C)$, [$⊆I$#super[1]]))
 ]
-#v(10pt)
 #align(right)[$□$]
-#v(14pt)
-*Reading the tree*
+#v(8pt)
+#case-label[$(⊇)$]
+#block[
+#set text(size: 10pt)
+#let h4 = $[x ∈ (A ∩ B) ∪ (A ∩ C)]^4$
+#let h5 = $[x ∈ A ∩ B]^5$
+#let h6 = $[x ∈ A ∩ C]^6$
+#let a5 = g-node((h5,), $x ∈ A$, [$∩E_1$])
+#let b5 = g-node((h5,), $x ∈ B$, [$∩E_2$])
+#let bc5 = g-node((b5,), $x ∈ B ∪ C$, [$∪I_1$])
+#let lcase = g-node((a5, bc5), $x ∈ A ∩ (B ∪ C)$, [$∩I$])
+#let a6 = g-node((h6,), $x ∈ A$, [$∩E_1$])
+#let c6 = g-node((h6,), $x ∈ C$, [$∩E_2$])
+#let bc6 = g-node((c6,), $x ∈ B ∪ C$, [$∪I_2$])
+#let rcase = g-node((a6, bc6), $x ∈ A ∩ (B ∪ C)$, [$∩I$])
+#let cases = g-node((h4, lcase, rcase), $x ∈ A ∩ (B ∪ C)$, [$∪E$#super[5,6]])
+#align(center, g-node((cases,), $A ∩ (B ∪ C) ⊇ (A ∩ B) ∪ (A ∩ C)$, [$⊇I$#super[4]]))
+]
+#align(right)[$□$]
+#v(10pt)
+#block[
+#set text(size: 10pt)
+#align(center, g-node(
+  ($A ∩ (B ∪ C) ⊆ (A ∩ B) ∪ (A ∩ C)$,
+   $A ∩ (B ∪ C) ⊇ (A ∩ B) ∪ (A ∩ C)$),
+  $A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)$,
+  [$=I$],
+))
+]
+#align(right)[$■$]
+#v(8pt)
+*Discharge.* In $(⊆)$, $∪E^{2,3}$ closes both cases and $⊆I^1$ closes the initial assumption. In $(⊇)$, $∪E^{5,6}$ closes both cases and $⊇I^4$ closes the initial assumption. All assumptions are discharged before the equality step.
 #v(5pt)
-Assumption $[x ∈ A ∩ (B ∪ C)]^1$ is reused at three leaves. In the two case branches, assume $[x ∈ B]^2$ or $[x ∈ C]^3$. Both reach the same conclusion. $∪E^{2,3}$ discharges labels 2 and 3; $⊆I^1$ discharges label 1 and generalizes over $x$ (R3).
-#v(6pt)
-Brackets delimit assumed formulas. Superscripts match assumptions to discharge steps; subscripts in $∩E_1$, $∩E_2$ and $∪I_1$, $∪I_2$ select a factor or disjunct. The rule names are derived set-rule abbreviations (D15), not primitive logical symbols. The assumption convention follows Open Logic.#super(link(<lit-7>)[\[7\]])
+Brackets mark assumptions; superscripts identify their discharge; subscripts select a factor or disjunct. Convention: Open Logic.#super(link(<lit-7>)[\[7\]])
 
 #pagebreak()
 #set text(size: 11pt)
