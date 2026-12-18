@@ -4,10 +4,12 @@
 #set par(leading: 0.5em)
 #show link: set text(fill: black)
 #set page(footer: context align(center, counter(page).display("1 / 1", both: true)))
-#show heading: it => block(above: 0pt, below: 0pt, it.body)
-#let nav-heading(title, size: 14pt, level: 1) = heading(
-  level: level, outlined: true, bookmarked: true,
-  text(size: size, weight: "bold", title))
+#show heading: it => block(above: 0pt, below: 0pt)[
+  #text(size: 14pt, weight: "bold", it.body)
+]
+#let nav-heading(title, prefix: none, level: 1) = heading(
+  level: level, numbering: none, outlined: true, bookmarked: true,
+  if prefix == none { title } else { [#prefix #h(4pt)#title] })
 #show regex("\\b(?:D[1-9][0-9]*|R[1-9][0-9]*[ab]?)\\b"): it => link(label(it.text), it)
 #show regex("\\bAS\\b"): it => link(<D10>, it)
 
@@ -27,71 +29,60 @@
 ]
 #let case-label(body) = block(above: 5pt, below: 2pt)[#text(size: 9.5pt, weight: "bold", body)]
 
-#let proof-title(name) = [
-  #nav-heading(name, size: 16pt)
+#let proof-title(name, prefix: none) = [
+  #nav-heading(name, prefix: prefix)
   #block(above: 6pt, below: 8pt)[
     #align(center)[$⊢ A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)$]
   ]
 ]
 
+#set page(margin: (x: 30mm, y: 20mm))
 #metadata("Cover") <cover-page>
-#v(13mm)
+#v(1mm)
 #align(center)[
-  #text(size: 21pt)[Exploring notations for proofs]
-  #v(7pt)
-  #text(size: 12pt)[An elementary proof in set theory]
+  #text(size: 21pt, weight: "bold")[Exploring notations for proofs]
+  #v(4pt)
+  #text(size: 12.5pt)[An elementary proof in set theory]
 ]
-#v(15pt)
-#align(center, block(width: 92mm)[
-  #set align(left)
-  #grid(columns: (23mm, 1fr), row-gutter: 5pt,
-    [Author], [Dani Bengl],
-    [Coauthor], [Codex#footnote[Codex (GPT-6.1 Sol) assisted with drafting and revising the text, formatting the proof presentations and their comparison, creating the diagrams, and typesetting the document in Typst. It also supplied the Lean definitions of sets, intersection and union, together with the infix notation. Dani Bengl developed and compared the proof presentations with assistance from Codex, wrote the Lean proof, checked the proofs, and made the final editorial decisions.]],
-  )
-])
-#v(18pt)
-#align(center, block(width: 145mm)[
-  #set align(left)
-  An elementary distributivity law in set theory provides a common example for several proof attempts. These exploratory notes examine how different notations express the same argument, with particular attention to assumptions, case distinctions, and inference steps.
-  #v(6pt)
-  Inspired by Philip Ording’s #emph[99 Variations on a Proof]#super(link(<inspiration-reference>)[\[5\]]).
-])
+#v(5pt)
+#align(center)[#text(size: 12pt)[Dani Bengl#footnote[Codex (GPT-6.1 Sol) assisted with drafting and revising the text, formatting the proof presentations and their comparison, creating the diagrams, and typesetting the document in Typst. It also supplied the Lean definitions of sets, intersection and union, together with the infix notation. Dani Bengl developed and compared the proof presentations with assistance from Codex, wrote the Lean proof, checked the proofs, and made the final editorial decisions.]]]
+#v(4pt)
+#align(center)[December 2026]
 #v(7pt)
-$ A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) $
-#v(10pt)
-#align(center, block(width: 106mm)[
-  #set align(left)
-  #enum(
-    [#link(<sketch-page>)[Proof sketch]],
-    [#link(<prose-page>)[Compact and supercompact prose]],
-    [#link(<venn-page>)[Venn diagram]],
-    [#link(<hybrid-page>)[Venn / formula hybrid]],
-    [#link(<term-page>)[Equivalence chain]],
-    [#link(<sequent-page>)[Sequent proof states]],
-    [#link(<gentzen-formula-page>)[Gentzen proof tree]],
-    [#link(<fitch-page>)[Fitch notation and prose]],
-    [#link(<tactic-page>)[Tactic mode]],
-    [#link(<lean-page>)[Lean proof (core library)]],
-  )
-])
-#v(15pt)
-#align(center)[#link(<observations-page>)[Observations on the approaches]]
-#v(6pt)
-#align(center, block(width: 145mm)[
-  #set align(left)
-  *Keywords*
-  #linebreak()
-  Sequent calculus, formal proof systems, natural deduction, elementary set theory, Lean, ZFC background.
-])
+#align(center)[#text(size: 12pt, weight: "bold")[Abstract]]
+#v(5pt)
+An elementary distributivity law in set theory provides a common example for several proof attempts. These exploratory notes examine how different notations express the same argument, with particular attention to assumptions, case distinctions, and inference steps.
+#v(4pt)
+Inspired by Philip Ording’s #emph[99 Variations on a Proof]#super(link(<inspiration-reference>)[\[5\]]).
+#v(5pt)
+*Keywords:* Sequent calculus, formal proof systems, natural deduction, elementary set theory, Lean, ZFC background.
+#v(5pt)
+#align(center)[#text(size: 16pt)[$A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)$]]
+#v(5pt)
+#align(center)[
+#text(size: 12pt, weight: "bold")[Proof presentations]
+#v(5pt)
+#grid(
+  columns: (auto, auto), column-gutter: 6pt, row-gutter: 6pt, align: (right + horizon, left + horizon),
+  [I.], [#link(<sketch-page>)[Proof sketch]],
+  [II.], [#link(<prose-page>)[Compact and supercompact prose]],
+  [III.], [#link(<venn-page>)[Venn diagram]],
+  [IV.], [#link(<hybrid-page>)[Venn / formula hybrid]],
+  [V.], [#link(<term-page>)[Equivalence chain]],
+  [VI.], [#link(<sequent-page>)[Sequent proof states]],
+  [VII.], [#link(<gentzen-formula-page>)[Gentzen proof trees]],
+  [VIII.], [#link(<fitch-page>)[Fitch notation and prose]],
+  [IX.], [#link(<tactic-page>)[Tactic mode]],
+  [X.], [#link(<lean-page>)[Lean proof (core library)]],
+)
+]
 #pagebreak()
+#set page(margin: (x: 14mm, y: 13mm))
 #set text(size: 11pt)
 #set par(leading: 0.5em)
 
 #metadata("Definitions and rules") <definitions-page>
-#text(size: 17pt, weight: "bold")[Set distributivity]
-$ ⊢ A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) $
-#v(6pt)
-#nav-heading([Definitions and rules])
+#proof-title([Definitions and rules], prefix: [1.])
 #v(6pt)
 #definition("D1", [The turnstile $⊢$ reads “proves”: $Γ ⊢ φ$ says that $φ$ is derivable from context $Γ$. In fully displayed sequents, $⊢ φ$ has no undischarged assumptions. In the rule table, further context is implicit, shared by premises, and may be unused.])
 #definition("D4", [$□$ marks a completed subgoal. $■$ marks the completed full goal.])
@@ -108,8 +99,10 @@ $ ⊢ A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) $
   columns: (59mm, 1fr, 48mm),
   inset: (x: 4pt, y: 4pt),
   align: (left + horizon, center + horizon, left + horizon),
-  stroke: (x: none, y: 0.35pt + rgb("bbbbbb")),
+  stroke: none,
+  table.hline(stroke: 0.9pt),
   table.header([*Rule*], [*Inference*], [*Condition or choice*]),
+  table.hline(stroke: 0.5pt),
   [#metadata("R1") <R1>*R1. Identity*], inference($frac("", ⊢ φ)$), [$φ$ is available in the context.],
   [#metadata("R2") <R2>*R2. Set equality*], inference($frac(⊢ S ⊆ T quad ⊢ S ⊇ T, ⊢ S = T)$), [Derived from D5, D6, R9 and logic.],
   [#metadata("R3") <R3>*R3. Subset introduction*], inference($frac(x ∈ S ⊢ x ∈ T, ⊢ S ⊆ T)$), [Derived: R11, R10, D5. $x$ is fresh for the context, $S$, $T$.],
@@ -126,6 +119,7 @@ $ ⊢ A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) $
   [#metadata("R13") <R13>*R13. Conjunction elimination*], inference($frac(⊢ φ ∧ ψ, ⊢ φ) quad frac(⊢ φ ∧ ψ, ⊢ ψ)$), [Select the first or second conjunct.],
   [#metadata("R14") <R14>*R14. Cut / chaining*], inference($frac(⊢ φ quad φ ⊢ ψ, ⊢ ψ)$), [Substitute a derivation for an assumption.],
   [#metadata("R15") <R15>*R15. Implication elimination*], inference($frac(⊢ φ → ψ quad ⊢ φ, ⊢ ψ)$), [Apply the implication.],
+  table.hline(stroke: 0.9pt),
 )
 ]
 #v(5pt)
@@ -136,7 +130,7 @@ This is a rule toolkit for these proofs, with both sequent and natural-deduction
 
 #set text(size: 11pt)
 #metadata("Proof sketch") <sketch-page>
-#proof-title([Proof sketch])
+#proof-title([Proof sketch], prefix: [I.])
 The givens/goals strategy follows Velleman’s #emph[How to Prove It] (HTPI).#super(link(<lit-8>)[\[8\]])
 #definition("D3", [Indented branches #h(0.2em)①#h(0.2em) and #h(0.2em)②#h(0.2em) use the first and second disjuncts of R6. Each branch has its own context and pending goals.])
 #set text(size: 10.5pt)
@@ -201,7 +195,7 @@ The givens/goals strategy follows Velleman’s #emph[How to Prove It] (HTPI).#su
 
 #set text(size: 11pt)
 #metadata("Compact prose") <prose-page>
-#proof-title([Compact prose])
+#proof-title([Compact and supercompact prose], prefix: [II.])
 Let $x$ be arbitrary. If $x ∈ A ∩ (B ∪ C)$, then $x ∈ A$ and either $x ∈ B$ or $x ∈ C$ (D7, D8). In the first case, $x ∈ A ∩ B$; in the second, $x ∈ A ∩ C$. Thus $x ∈ (A ∩ B) ∪ (A ∩ C)$ (R6, R7a, R7b), proving $⊆$ by R3. $□$
 #v(9pt)
 Conversely, if $x ∈ (A ∩ B) ∪ (A ∩ C)$, then $x$ lies in $A ∩ B$ or $A ∩ C$ (D8). Either case gives $x ∈ A$ and $x ∈ B ∪ C$, hence $x ∈ A ∩ (B ∪ C)$ (D7, D8, R6). This proves $⊇$ by R3 and D6. $□$
@@ -225,7 +219,7 @@ $(⊇)$ Either latter alternative gives $x ∈ A$ and $x ∈ B ∪ C$, hence $x 
   #image(bytes(drawing), width: 66mm)
 ]
 #metadata("Venn diagram") <venn-page>
-#proof-title([Venn diagram])
+#proof-title([Venn diagram], prefix: [III.])
 #definition("D9", [Venn-diagram shading marks exactly the members of the labelled set.])
 Blue means membership; white lies outside the displayed set. Overlaps use the same blue. Circle outlines identify $A$, $B$, and $C$.
 #v(5pt)
@@ -247,7 +241,7 @@ The eight regions exhaust the membership patterns $(a,b,c) ∈ {0,1}^3$, where $
 
 #set text(size: 10.5pt)
 #metadata("Venn / formula hybrid") <hybrid-page>
-#proof-title([Venn / formula hybrid])
+#proof-title([Venn / formula hybrid], prefix: [IV.])
 #definition("D13", [A Venn diagram inside a formula denotes its shaded set and can be used as a set-valued term.])
 #let venn-term(drawing) = box(baseline: 45%, image(bytes(drawing), width: 17.5mm))
 #let v-a = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"245\" viewBox=\"0 0 300 245\"><defs><clipPath id=\"a\"><circle cx=\"150\" cy=\"94\" r=\"69\"/></clipPath><clipPath id=\"b\"><circle cx=\"109\" cy=\"157\" r=\"69\"/></clipPath><clipPath id=\"c\"><circle cx=\"191\" cy=\"157\" r=\"69\"/></clipPath></defs><circle cx=\"150\" cy=\"94\" r=\"69\" fill=\"#8abde0\"/><circle cx=\"150\" cy=\"94\" r=\"69\" fill=\"none\" stroke=\"#222222\" stroke-width=\"1.8\"/><circle cx=\"109\" cy=\"157\" r=\"69\" fill=\"none\" stroke=\"#222222\" stroke-width=\"1.8\"/><circle cx=\"191\" cy=\"157\" r=\"69\" fill=\"none\" stroke=\"#222222\" stroke-width=\"1.8\"/><g font-family=\"serif\" font-size=\"38\" fill=\"#171717\" text-anchor=\"middle\"><text x=\"150\" y=\"72\">A</text><text x=\"77\" y=\"187\">B</text><text x=\"223\" y=\"187\">C</text></g></svg>"
@@ -343,7 +337,7 @@ This presentation#footnote[Inspired by #link("https://www.wolfram.com/mathematic
 
 #set text(size: 11pt)
 #metadata("Equivalence chain") <term-page>
-#proof-title([Equivalence chain])
+#proof-title([Equivalence chain], prefix: [V.])
 #v(8pt)
 #grid(
   columns: (7mm, 1fr, auto),
@@ -369,7 +363,7 @@ This presentation#footnote[Inspired by #link("https://www.wolfram.com/mathematic
 #set text(size: 10pt)
 #set par(leading: 0.35em)
 #metadata("Sequent proof states") <sequent-page>
-#nav-heading([Sequent proof states])
+#nav-heading([Sequent proof states], prefix: [VI.])
 #definition("D2", [$[g_1; …; g_n]$ lists pending goals. $[ ]$ means no pending goals remain.])
 #v(5pt)
 #state($ [ ⊢ A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) ] $, [(Initial equality goal)])
@@ -435,7 +429,7 @@ This presentation#footnote[Inspired by #link("https://www.wolfram.com/mathematic
 
 #set text(size: 11pt)
 #metadata("Gentzen proof tree") <gentzen-formula-page>
-#proof-title([Gentzen proof trees])
+#proof-title([Gentzen proof trees], prefix: [VII.])
 Both inclusions are expanded below. The element $x$ is arbitrary and fresh for $A,B,C$.
 #definition("D14", [Superscripts label assumptions discharged below. Repeated leaves with the same label use the same assumption.])
 #definition("D15", [Derived set rules: $∩E_1$, $∩E_2$ use D7 and R13; $∩I$ uses D7 and R5; $∪I_1$, $∪I_2$ use D8 and R7a, R7b; $∪E$ uses D8 and R6; $⊆I$ uses R3; $⊇I$ uses R3 and D6; $=I$ uses R2.])
@@ -494,7 +488,7 @@ Brackets mark assumptions; superscripts identify their discharge; subscripts sel
 #set par(leading: 0.5em)
 
 #metadata("Fitch style") <fitch-page>
-#proof-title([Fitch style])
+#proof-title([Fitch notation and prose], prefix: [VIII.])
 #definition("D10", [AS opens a Fitch assumption scope. The outer bar keeps $x$ arbitrary throughout both inclusions. Inner bars delimit temporary assumptions.])
 #v(4pt)
 *JavaScript analogy: lexical scope.* An inner subproof inherits outer assumptions. Sibling subproofs cannot use each other’s local assumptions. Outside its bar, a local assumption is unavailable; a discharge rule can establish a conclusion there.
@@ -566,7 +560,7 @@ Brackets mark assumptions; superscripts identify their discharge; subscripts sel
 #set par(leading: 0.5em)
 
 #metadata("Tactic mode") <tactic-page>
-#proof-title([Tactic mode])
+#proof-title([Tactic mode], prefix: [IX.])
 Tactics below describe proof construction. Bracketed identifiers refer to the definitions and rules. The next page turns this pseudocode into checked Lean code.
 #v(9pt)
 #show raw: set text(font: "DejaVu Sans Mono", size: 9pt)
@@ -578,7 +572,7 @@ Tactics below describe proof construction. Bracketed identifiers refer to the de
 
 #set text(size: 11pt)
 #metadata("Lean proof") <lean-page>
-#proof-title([Lean proof])
+#proof-title([Lean proof (core library)], prefix: [X.])
 #definition("D11", [In the core-only Lean proof, `Set α` is defined as the predicates $α → "Prop"$. The expression `A x` represents $x ∈ A$.])
 #definition("D12", [$α$ names the element type. For example, `Set Nat` contains sets of natural numbers. The universe parameter `u` permits arbitrary element types.])
 Lean’s core `Init` library supplies logic. This proof uses the explicit set representation in D11 and the definitions of intersection and union below. #link(<standard-set-reference>)[Mathlib’s standard sets] provide an alternative.#super(link(<lit-6>)[\[6\]])
@@ -599,52 +593,56 @@ Locally checked with Lean 4.35.0. Compilation returned exit code 0.
 #set text(size: 11pt)
 #set par(leading: 0.5em)
 #metadata("Observations") <observations-page>
-#nav-heading([Observations], size: 17pt)
+#nav-heading([Observations], prefix: [2.])
 #v(8pt)
 What each presentation makes explicit, and what the reader supplies. These are working impressions from this example, not general rankings.
 #v(10pt)
 #let observation(title, body) = block(above: 8pt, below: 8pt)[*#title* #body]
-#observation([1. Proof sketch.], [The givens/goals approach taught in HTPI makes assumptions, targets and case splits explicit.#super(link(<lit-8>)[\[8\]]) It is a familiar proof-planning method, quick to write under pressure, and straightforward to expand into prose. Routine justifications can remain abbreviated.])
-#observation([2. Prose.], [The sketch translates naturally into recurring phrases: “Let $x$ be arbitrary”; “Suppose”; “In the first case”; “In either case”; “Conversely”; “Hence.” This repetition exposes the argument but leaves scope to the reader. Supercompact prose omits routine transitions.])
-#observation([3. Venn diagram.], [For a small number of sets, regions can illuminate a proof and support an exhaustive membership check. The method has limited reach: many sets, quantifiers or richer mathematical structure are difficult to display.])
-#observation([4. Venn / formula hybrid.], [A playful way to make a formula’s denotation visible. It may help with larger expressions, but small diagrams and visual bookkeeping can become harder to read than symbols.])
-#observation([5. Equivalence chain.], [A traditional calculation with formulas. It makes successive rewrites explicit and keeps the argument short, while the current context and the reason for choosing each rewrite remain mostly implicit.])
-#observation([6. Sequent proof states.], [A sequence of snapshots records both context and goal. It resembles interactive proof development, but the reader can inspect each state directly. Repeated context makes long derivations bulky.])
-#observation([7. Gentzen tree.], [Dependencies and branching are spatially explicit. Discharge labels show where temporary assumptions stop being available. Repeated leaves and wide case branches can still make the reading order difficult to follow.])
-#observation([8. Fitch style.], [A familiar notation in logic. Numbered lines support local references; vertical bars expose assumption scope, analogous to JavaScript lexical scope. Inner subproofs inherit outer assumptions; sibling subproofs keep their local assumptions separate. Dependencies are followed through line references.])
-#observation([9. Tactic mode.], [Lean-like pseudocode records the operations used to construct a proof. It exposes the strategy, while intermediate states must be reconstructed unless they are printed separately.])
-#observation([10. Lean.], [The proof is machine checked against explicit definitions. The code records each logical construction; an interactive environment supplies contexts, goals and error messages that the printed listing leaves implicit.])
+#observation([I. Proof sketch.], [The givens/goals approach taught in HTPI makes assumptions, targets and case splits explicit.#super(link(<lit-8>)[\[8\]]) It is a familiar proof-planning method, quick to write under pressure, and straightforward to expand into prose. Routine justifications can remain abbreviated.])
+#observation([II. Prose.], [The sketch translates naturally into recurring phrases: “Let $x$ be arbitrary”; “Suppose”; “In the first case”; “In either case”; “Conversely”; “Hence.” This repetition exposes the argument but leaves scope to the reader. Supercompact prose omits routine transitions.])
+#observation([III. Venn diagram.], [For a small number of sets, regions can illuminate a proof and support an exhaustive membership check. The method has limited reach: many sets, quantifiers or richer mathematical structure are difficult to display.])
+#observation([IV. Venn / formula hybrid.], [A playful way to make a formula’s denotation visible. It may help with larger expressions, but small diagrams and visual bookkeeping can become harder to read than symbols.])
+#observation([V. Equivalence chain.], [A traditional calculation with formulas. It makes successive rewrites explicit and keeps the argument short, while the current context and the reason for choosing each rewrite remain mostly implicit.])
+#observation([VI. Sequent proof states.], [A sequence of snapshots records both context and goal. It resembles interactive proof development, but the reader can inspect each state directly. Repeated context makes long derivations bulky.])
+#observation([VII. Gentzen tree.], [Dependencies and branching are spatially explicit. Discharge labels show where temporary assumptions stop being available. Repeated leaves and wide case branches can still make the reading order difficult to follow.])
+#observation([VIII. Fitch style.], [A familiar notation in logic. Numbered lines support local references; vertical bars expose assumption scope, analogous to JavaScript lexical scope. Inner subproofs inherit outer assumptions; sibling subproofs keep their local assumptions separate. Dependencies are followed through line references.])
+#observation([IX. Tactic mode.], [Lean-like pseudocode records the operations used to construct a proof. It exposes the strategy, while intermediate states must be reconstructed unless they are printed separately.])
+#observation([X. Lean.], [The proof is machine checked against explicit definitions. The code records each logical construction; an interactive environment supplies contexts, goals and error messages that the printed listing leaves implicit.])
 
 #pagebreak()
 #set text(size: 11pt)
 #set par(leading: 0.5em)
 #metadata("Observations comparison") <comparison-page>
-#nav-heading([Observations: comparison], size: 17pt)
+#nav-heading([Comparison], prefix: [3.])
 #v(10pt)
 A compact comparison of the printed presentations in these notes.
 #v(8pt)
 #let yes = text(font: "DejaVu Sans Mono", [✓])
 #let partly = text(font: "DejaVu Sans Mono", [◐])
+#let implicit = text(font: "DejaVu Sans Mono", [○])
 #let no = text(font: "DejaVu Sans Mono", [✗])
-#yes explicit #h(8pt) #partly partial or implicit #h(8pt) #no absent
+#yes explicit #h(8pt) #partly partial #h(8pt) #implicit implicit #h(8pt) #no absent
 #v(14pt)
 #table(
   columns: (47mm, 27mm, 27mm, 27mm, 27mm, 1fr),
   inset: (x: 4pt, y: 8pt),
   align: (left + horizon, center + horizon, center + horizon, center + horizon, center + horizon, center + horizon),
-  stroke: (x: none, y: 0.35pt + rgb("bbbbbb")),
+  stroke: none,
+  table.hline(stroke: 0.9pt),
   table.header([*Presentation*], [*Context*], [*Goals*], [*Scope*], [*Cases*], [*Checked*]),
-  [#link(<sketch-page>)[Proof sketch]], partly, yes, partly, yes, no,
-  [#link(<prose-page>)[Compact prose]], partly, partly, partly, yes, no,
-  [#link(<prose-page>)[Supercompact prose]], partly, partly, partly, partly, no,
+  table.hline(stroke: 0.5pt),
+  [#link(<sketch-page>)[Proof sketch]], implicit, yes, partly, yes, no,
+  [#link(<prose-page>)[Compact prose]], implicit, partly, implicit, yes, no,
+  [#link(<prose-page>)[Supercompact prose]], implicit, partly, implicit, partly, no,
   [#link(<venn-page>)[Venn diagram]], no, partly, no, partly, no,
-  [#link(<hybrid-page>)[Venn / formula hybrid]], partly, partly, partly, yes, no,
+  [#link(<hybrid-page>)[Venn / formula hybrid]], implicit, partly, partly, yes, no,
   [#link(<term-page>)[Equivalence chain]], no, partly, no, no, no,
   [#link(<sequent-page>)[Sequent proof states]], yes, yes, yes, yes, no,
-  [#link(<gentzen-formula-page>)[Gentzen tree]], partly, partly, yes, yes, no,
-  [#link(<fitch-page>)[Fitch style]], partly, partly, yes, yes, no,
-  [#link(<tactic-page>)[Tactic pseudocode]], partly, partly, partly, yes, no,
-  [#link(<lean-page>)[Lean listing]], partly, partly, yes, yes, yes,
+  [#link(<gentzen-formula-page>)[Gentzen tree]], implicit, partly, yes, yes, no,
+  [#link(<fitch-page>)[Fitch style]], implicit, partly, yes, yes, no,
+  [#link(<tactic-page>)[Tactic pseudocode]], implicit, partly, partly, yes, no,
+  [#link(<lean-page>)[Lean listing]], implicit, partly, yes, yes, yes,
+  table.hline(stroke: 0.9pt),
 )
 #v(12pt)
 Comparison of the printed examples; Lean’s interactive view also shows context and goals.
@@ -654,8 +652,8 @@ Comparison of the printed examples; Lean’s interactive view also shows context
 #set par(leading: 0.5em)
 
 #set text(size: 11pt)
-#metadata("Literature") <literature-page>
-#nav-heading([Literature], size: 17pt)
+#metadata("References") <literature-page>
+#nav-heading([References], prefix: [4.])
 #v(12pt)
 #set text(size: 10.5pt)
 #set par(leading: 0.35em, spacing: 2pt)

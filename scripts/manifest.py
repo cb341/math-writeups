@@ -39,6 +39,7 @@ for date_file in sorted(ROOT.glob("*/date.txt")):
     entries.append({
         "title": title[1].strip(),
         "date": published.isoformat(),
+        "draft": (folder / "draft").is_file(),
         "slug": slug,
         "pdf": pdf.as_posix(),
         "source_path": slug,
@@ -59,11 +60,12 @@ for entry in entries:
     filename = escape(Path(entry["pdf"]).name)
     published = entry["date"]
     title = escape(entry["title"])
+    draft_label = " <small>[draft]</small>" if entry["draft"] else ""
     source_url = source_base + quote(entry["source_path"], safe="/")
     rows.append(f"""          <tr>
             <td><a href="{pdf_url}">{filename}</a></td>
             <td><time datetime="{published}">{published}</time></td>
-            <td>{title}</td>
+            <td>{title}{draft_label}</td>
             <td><a href="{source_url}">source</a></td>
           </tr>""")
 
@@ -94,7 +96,7 @@ for entry in entries:
     source_url = source_base + quote(entry["source_path"], safe="/")
     published = datetime.fromisoformat(entry["date"]).replace(tzinfo=timezone.utc)
     item = ET.SubElement(channel, "item")
-    ET.SubElement(item, "title").text = entry["title"]
+    ET.SubElement(item, "title").text = entry["title"] + (" [draft]" if entry["draft"] else "")
     ET.SubElement(item, "link").text = pdf_url
     ET.SubElement(item, "guid").text = pdf_url
     ET.SubElement(item, "pubDate").text = format_datetime(published, usegmt=True)

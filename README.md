@@ -22,7 +22,7 @@ make check   # check Lean proofs and build Lake projects
 make clean   # delete the generated dist/ directory
 ```
 
-Each writeup lives in a top-level folder with a `date.txt` (YYYY-MM-DD) and one Typst paper. The paper's document metadata supplies its title. Include standalone Lean files or a Lake project where applicable.
+Each writeup lives in a top-level folder with a `date.txt` (YYYY-MM-DD) and one Typst paper. The paper's document metadata supplies its title. Include standalone Lean files or a Lake project where applicable. An empty `draft` file marks a writeup as a draft or preprint. Drafts remain public and are labeled in the index and RSS feed. Remove the marker to publish a final version.
 
 ## Deployment
 
